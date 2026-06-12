@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../app/.env
+    depends_on:
+      - db
+
+  webserver:
+    build:
+      context: ..
+      dockerfile: docker/webServer-Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: alunos
+    ports:
+      - "3306:3306"
+    volumes:
+      - ../db:/docker-entrypoint-initdb.d
